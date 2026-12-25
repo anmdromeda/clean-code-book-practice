@@ -8,6 +8,36 @@ chapter-N/
 └── test.mjs       # Tests that define the expected behavior
 ```
 
+## Creating a new exercise (agent workflow)
+
+When the user says something like **"create the exercise for chapter N"**, the agent must:
+
+1. Create `chapter-N/exercise.mjs` and `chapter-N/test.mjs` for that chapter of *Clean Code*.
+   All generated content — code, identifiers, comments, headers and test names — must be written
+   in English.
+2. Choose a fresh domain and problem shape that does not repeat existing chapter exercises
+   (for example, do not repeat transaction results with `{ ok, err }`, injected ID generators,
+   coupons, membership tiers, or the same data-mutation pattern in every chapter).
+3. Create an **unsolved exercise for the student**, not the solution:
+   - Leave every checklist item in `exercise.mjs` as `[ ]`.
+   - Keep the baseline implementation working for its documented business rules, but with the
+     design problem of the chapter intentionally present (bad names, long functions, hidden state,
+     mutation, etc.).
+   - Do **not** export the final target API names from `exercise.mjs` unless the chapter asks to
+     keep them; the tests are allowed to fail initially because the expected exports are missing.
+3. Define the exercise target in `test.mjs`:
+   - Import the clean API names the student must export after refactoring.
+   - Prove the expected behavior with deterministic cases, at least one error/boundary case, and
+     non-mutation of inputs when applicable.
+   - Inject dependencies (such as an ID generator or clock) only when the chosen problem naturally
+     needs them.
+4. Do not modify existing chapters.
+5. Verify that running the tests fails before the exercise is solved (for example, because the
+   expected exports do not exist yet). The tests must pass after solving without editing the
+   contract.
+6. Only solve/refactor the exercise when the user explicitly asks to solve it. When solving,
+   update the checklist with `[x]` or `OK`.
+
 ## `exercise.mjs`
 
 It must start with a header containing:
