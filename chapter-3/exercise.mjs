@@ -152,33 +152,30 @@ class ByHighScoreSortCriteria extends ParticipantSortCriteria {
 }
 
 class LeaderboardDrawer {
-  constructor() {
-    this.lines = [];
+  constructor({ qualified, disqualified }) {
+    this.allParticipants = [...qualified, ...disqualified];
   }
 
-  appendLine(line) {
-    this.lines.push(line);
-  }
-
-  addParticipantLine(participant) {
-    if (participant.isDisqualified()) {
-      this.appendLine(this.createDisqualifiedParticipantLine(participant));
-      return;
-    }
-
-    this.appendLine(this.createEligibleParticipantLine(participant));
-  }
-
-  createEligibleParticipantLine(participant) {
+  getEligibleParticipantLine(participant) {
     return `${participant.getRank()}. ${participant.getName()} | ${participant.getScore()} pts | ${participant.getPenaltySeconds()}s penalty`;
   }
 
-  createDisqualifiedParticipantLine(participant) {
+  getDisqualifiedParticipantLine(participant) {
     return `DQ. ${participant.getName()} | disqualified`;
   }
 
   drawLines() {
-    return this.lines.join("\n");
+    const lines = [];
+
+    for (const participant of this.allParticipants) {
+      if (participant.isDisqualified()) {
+        lines.push(this.getDisqualifiedParticipantLine(participant));
+      } else {
+        lines.push(this.getEligibleParticipantLine(participant));
+      }
+    }
+
+    return lines.join("\n");
   }
 }
 
@@ -247,14 +244,8 @@ export function formatLeaderboard(list) {
 
   const { eligibleParticipants, disqualifiedParticipants } = prepareAndSortParticipants(list);
 
-  const rankedParticipants = ParticipantsRanker.rank(eligibleParticipants);
-  const leaderboardParticipants = [...rankedParticipants, ...disqualifiedParticipants];
-
-  const leaderboardDrawer = new LeaderboardDrawer();
-
-  for (const participant of leaderboardParticipants) {
-    leaderboardDrawer.addParticipantLine(participant);
-  }
-
-  return leaderboardDrawer.drawLines();
+  return new LeaderboardDrawer({
+    qualified: ParticipantsRanker.rank(eligibleParticipants),
+    disqualified: disqualifiedParticipants,
+  }).drawLines();
 }
