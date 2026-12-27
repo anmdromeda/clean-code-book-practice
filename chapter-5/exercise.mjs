@@ -32,7 +32,7 @@ export function findAvailableRooms(context) {
   ensureEndAtIsLessOrEqualThanStartAt({ startAt, endAt });
   ensureIsValidCapacityValue(minimumCapacity);
 
-  const bookingsMap = getBookingsMap(context.bookings);
+  const bookingsMap = getBookingsMapByRoomId(context.bookings);
   const startAtMs = startAt.getTime();
   const endAtMs = endAt.getTime();
   const bookableRoomsIds = [];
@@ -40,12 +40,12 @@ export function findAvailableRooms(context) {
   for (const room of context.rooms) {
     const booking = bookingsMap.get(room.id);
 
-    if (roomIsAvailableForBooking({ room, booking, startAtMs, endAtMs, minimumCapacity })) {
+    if (isRoomAvailableForBooking({ room, booking, startAtMs, endAtMs, minimumCapacity })) {
       bookableRoomsIds.push(room.id);
     }
   }
 
-  return sortRoomsIds(bookableRoomsIds);
+  return sortRoomsIdsAlphabeticallyAsc(bookableRoomsIds);
 }
 
 const DEFAULT_MINIMUM_CAPACITY = 0;
@@ -62,8 +62,8 @@ function ensureAreValidDateObject({ startAt, endAt }) {
   }
 }
 
-function isDateObject(x) {
-  return x instanceof Date && !Number.isNaN(x.getTime());
+function isDateObject(date) {
+  return date instanceof Date && !Number.isNaN(date.getTime());
 }
 
 function ensureEndAtIsLessOrEqualThanStartAt({ endAt, startAt }) {
@@ -78,7 +78,7 @@ function ensureIsValidCapacityValue(value) {
   }
 }
 
-function getBookingsMap(list) {
+function getBookingsMapByRoomId(list) {
   const map = new Map();
 
   for (const booking of list) {
@@ -88,7 +88,7 @@ function getBookingsMap(list) {
   return map;
 }
 
-function roomIsAvailableForBooking({ room, booking, startAtMs, endAtMs, minimumCapacity }) {
+function isRoomAvailableForBooking({ room, booking, startAtMs, endAtMs, minimumCapacity }) {
   if (room.capacity < minimumCapacity) {
     return false;
   }
@@ -107,6 +107,6 @@ function isBookingOverlapping({ booking, startAtMs, endAtMs }) {
   return bookingStartAtMs < endAtMs && startAtMs < bookingEndAtMs;
 }
 
-function sortRoomsIds(list) {
-  return [...list].sort();
+function sortRoomsIdsAlphabeticallyAsc(list) {
+  return [...list].sort((a, b) => a - b);
 }
