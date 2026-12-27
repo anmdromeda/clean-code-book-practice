@@ -93,6 +93,12 @@ export class ThermostatController {
   }
 }
 
+function assertValidTarget(value) {
+  if (typeof value !== "number" || !Number.isFinite(value) || value < 5 || value > 35) {
+    throw new RangeError("targetCelsius must be a number between 5 and 35");
+  }
+}
+
 class Room {
   #id;
   #sensor;
@@ -124,11 +130,5 @@ class Sensor {
 
   getLastReadingCelsius() {
     return this.#readings[this.getReadingsCount() - 1].celsius;
-  }
-}
-
-function assertValidTarget(value) {
-  if (typeof value !== "number" || !Number.isFinite(value) || value < 5 || value > 35) {
-    throw new RangeError("targetCelsius must be a number between 5 and 35");
   }
 }
