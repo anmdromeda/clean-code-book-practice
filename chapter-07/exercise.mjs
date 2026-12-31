@@ -3,20 +3,20 @@
 // exception classes in terms of the caller's needs, include useful context, and keep validation
 // and error handling out of the happy path.
 // What to do:
-// [ ] 1. Replace sentinel and error-code returns (`null`, strings, error objects, `-1`) with
+// [x] 1. Replace sentinel and error-code returns (`null`, strings, error objects, `-1`) with
 //        thrown exceptions.
-// [ ] 2. Define and export caller-focused error classes with explicit messages and context:
+// [x] 2. Define and export caller-focused error classes with explicit messages and context:
 //        `InvalidOrderError`, `UnknownSkuError`, `InsufficientStockError`, `OverweightOrderError`.
-// [ ] 3. Remove swallowed errors and silent fallbacks: invalid `maxWeightKg` must throw
+// [x] 3. Remove swallowed errors and silent fallbacks: invalid `maxWeightKg` must throw
 //        RangeError("maxWeightKg must be a positive number") instead of falling back to 10.
-// [ ] 4. Preserve base behavior:
+// [x] 4. Preserve base behavior:
 //        - Stops are grouped by aisle and sorted by aisle ascending.
 //        - Items within each stop are sorted by SKU ascending.
 //        - Each stop item is `{ sku, bin, quantity }`.
 //        - `totalWeightKg` is the sum of `unitWeightKg * quantity`.
 //        - Default `maxWeightKg` is 10.
 //        - Do not mutate inputs and return fresh route objects.
-// [ ] 5. Export the API expected by the tests: `buildPickingRoute`, `InvalidOrderError`,
+// [x] 5. Export the API expected by the tests: `buildPickingRoute`, `InvalidOrderError`,
 //        `UnknownSkuError`, `InsufficientStockError`, and `OverweightOrderError`.
 //
 // API contract:

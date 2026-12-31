@@ -2,13 +2,13 @@
 // Idea: A function should do one thing, have a name that reveals intention, take few arguments
 // (no flags), and avoid side effects or hidden global state.
 // What to do:
-// [ ] 1. Split the giant function into small functions that each do one thing and stay at a single level of abstraction.
-// [ ] 2. Rename the function, its parameters and variables to express intention; remove the boolean flags.
-// [ ] 3. Remove hidden global state and side effects: do not mutate the input array or participant objects.
-// [ ] 4. Preserve base behavior: trim names, validate input with `RangeError`, sort eligible participants,
+// [x] 1. Split the giant function into small functions that each do one thing and stay at a single level of abstraction.
+// [x] 2. Rename the function, its parameters and variables to express intention; remove the boolean flags.
+// [x] 3. Remove hidden global state and side effects: do not mutate the input array or participant objects.
+// [x] 4. Preserve base behavior: trim names, validate input with `RangeError`, sort eligible participants,
 //        assign competition ranks (ties share a rank), list disqualified participants last, and format
 //        the result as text.
-// [ ] 5. Export the API expected by the tests: `formatLeaderboard`.
+// [x] 5. Export the API expected by the tests: `formatLeaderboard`.
 //
 // API contract:
 // - `formatLeaderboard(participants)` returns a string with one line per participant.

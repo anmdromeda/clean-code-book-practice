@@ -4,21 +4,21 @@
 // representation behind behavior. Extract collaborators when one class mixes storage, scaling,
 // aggregation, validation, and formatting.
 // What to do:
-// [ ] 1. Extract a small `Recipe` class responsible only for scaling its ingredients to a target
+// [x] 1. Extract a small `Recipe` class responsible only for scaling its ingredients to a target
 //        number of servings.
-// [ ] 2. Extract a small `ShoppingList` class responsible only for aggregating ingredients by
+// [x] 2. Extract a small `ShoppingList` class responsible only for aggregating ingredients by
 //        name and unit and exposing a sorted, defensively copied snapshot.
-// [ ] 3. Keep `BakeryPlanner` as a thin coordinator that looks up recipes and delegates scaling
+// [x] 3. Keep `BakeryPlanner` as a thin coordinator that looks up recipes and delegates scaling
 //        and aggregation to the small classes instead of doing everything itself.
-// [ ] 4. Remove public mutable state, input mutation, and unrelated formatting responsibilities
+// [x] 4. Remove public mutable state, input mutation, and unrelated formatting responsibilities
 //        from the planning path.
-// [ ] 5. Preserve base behavior:
+// [x] 5. Preserve base behavior:
 //        - Scaling is linear: `quantity * targetServings / recipe.servings`.
 //        - Ingredients with the same `name` and `unit` are summed.
 //        - Shopping list entries are sorted by `name` ascending, then `unit` ascending.
 //        - Shopping list quantities are rounded to 2 decimal places.
 //        - Empty orders produce an empty shopping list.
-// [ ] 6. Export the API expected by the tests: `Recipe`, `ShoppingList`, and `BakeryPlanner`.
+// [x] 6. Export the API expected by the tests: `Recipe`, `ShoppingList`, and `BakeryPlanner`.
 //
 // API contract:
 // - Export class `Recipe`.

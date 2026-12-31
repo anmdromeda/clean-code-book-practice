@@ -5,13 +5,13 @@
 // mutable state and input mutation, and split behavior into small units that can be verified one
 // concept at a time.
 // What to do:
-// [ ] 1. Replace the hidden system-clock read with an explicit `today` input so results are
+// [x] 1. Replace the hidden system-clock read with an explicit `today` input so results are
 //        deterministic and repeatable.
-// [ ] 2. Remove module-level mutable state and input mutation so every call is independent and
+// [x] 2. Remove module-level mutable state and input mutation so every call is independent and
 //        returns fresh objects.
-// [ ] 3. Extract small single-purpose helpers for date validation, due-date calculation, and
+// [x] 3. Extract small single-purpose helpers for date validation, due-date calculation, and
 //        grouping/sorting so each behavior can be tested in isolation.
-// [ ] 4. Preserve base behavior:
+// [x] 4. Preserve base behavior:
 //        - A plant is due when `lastChecked(lastWateredOn + intervalDays) <= today`.
 //        - `overdueDays` is the number of whole days from the due date to `today` (0 when due
 //          today).
@@ -20,7 +20,7 @@
 //        - Each bed entry is `{ bed, plants: [{ id, name, overdueDays }] }`.
 //        - Return `{ today, beds: [] }` when no plant is due.
 //        - Dates use calendar days in UTC and may cross months and leap years.
-// [ ] 5. Export the API expected by the tests: `buildWateringPlan`.
+// [x] 5. Export the API expected by the tests: `buildWateringPlan`.
 //
 // API contract:
 // - `buildWateringPlan({ plants, today })` returns:

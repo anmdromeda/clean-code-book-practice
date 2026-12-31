@@ -4,13 +4,13 @@
 // exceptions into the domain, and make the boundary explicit so tests can replace the vendor
 // with a deterministic fake client.
 // What to do:
-// [ ] 1. Introduce an adapter around the SMS vendor so the application depends on a small,
+// [x] 1. Introduce an adapter around the SMS vendor so the application depends on a small,
 //        clean interface instead of constructing or exposing `RelaySmsApi` details.
-// [ ] 2. Inject the vendor client through the constructor so tests can replace it with a fake,
+// [x] 2. Inject the vendor client through the constructor so tests can replace it with a fake,
 //        and translate requests and responses at the boundary.
-// [ ] 3. Wrap vendor failures and rejections in a domain-facing `ReminderDeliveryError` that
+// [x] 3. Wrap vendor failures and rejections in a domain-facing `ReminderDeliveryError` that
 //        includes the recipient and preserves the original failure as `cause`.
-// [ ] 4. Preserve base behavior:
+// [x] 4. Preserve base behavior:
 //        - Default clinic name is "Clinic".
 //        - Message text: `Hi ${patientName}, reminder: appointment on ${appointmentDate} at ${appointmentTime}.`
 //        - Send to the vendor as `{ msisdn, text, from, flash: false }`, where `msisdn` is digits
@@ -19,7 +19,7 @@
 //          leading `+`; require 8 to 15 digits and normalize the returned recipient to `+<digits>`.
 //        - Vendor success response: `{ accepted: true, ref, stage }`.
 //        - Vendor failure response: `{ accepted: false, failure: { code, detail } }`.
-// [ ] 5. Export the API expected by the tests: `AppointmentReminderSender` and
+// [x] 5. Export the API expected by the tests: `AppointmentReminderSender` and
 //        `ReminderDeliveryError`.
 //
 // API contract:

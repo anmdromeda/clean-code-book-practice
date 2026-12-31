@@ -3,19 +3,19 @@
 // they genuinely add information. Good comments clarify intent or warn about consequences;
 // bad comments are redundant, misleading, noisy, or hide poorly written code.
 // What to do:
-// [ ] 1. Remove the bad comments: redundant, misleading, noisy, banner, attribution, journal,
+// [x] 1. Remove the bad comments: redundant, misleading, noisy, banner, attribution, journal,
 //        closing-brace, mumbling, and commented-out code.
-// [ ] 2. Make the code explain itself through clear names, meaningful constants, and small
+// [x] 2. Make the code explain itself through clear names, meaningful constants, and small
 //        functions instead of relying on comments.
-// [ ] 3. Keep or rewrite only useful comments when they add information that the code cannot
+// [x] 3. Keep or rewrite only useful comments when they add information that the code cannot
 //        express by itself (for example, the lost-ticket fee is added after the daily cap).
-// [ ] 4. Preserve base behavior:
+// [x] 4. Preserve base behavior:
 //        - Stays of up to 15 minutes are free.
 //        - Billed hours round up; hourly rates: MOTORCYCLE 2, CAR 4, VAN 6.
 //        - Daily cap per started 24-hour day: MOTORCYCLE 10, CAR 20, VAN 30.
 //        - The lost-ticket fee of 50 is added after the daily cap is applied.
 //        - Invalid dates, exit before entry, or unsupported vehicle types throw RangeError.
-// [ ] 5. Export the API expected by the tests: `calculateParkingFee`.
+// [x] 5. Export the API expected by the tests: `calculateParkingFee`.
 //
 // API contract:
 // - `calculateParkingFee({ entryAt, exitAt, vehicleType, hasLostTicket })` returns a number.

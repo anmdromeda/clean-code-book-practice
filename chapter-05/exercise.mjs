@@ -3,12 +3,12 @@
 // order, related code kept vertically close, clear separation between concepts, consistent
 // indentation, and reasonably short lines. Formatting is about communication, not aesthetics.
 // What to do:
-// [ ] 1. Reformat the implementation: order declarations logically, separate concepts with
+// [x] 1. Reformat the implementation: order declarations logically, separate concepts with
 //        blank lines, and keep related code vertically close.
-// [ ] 2. Fix horizontal formatting: one statement per line, consistent indentation with spaces,
+// [x] 2. Fix horizontal formatting: one statement per line, consistent indentation with spaces,
 //        shorter lines, and readable conditions/expressions.
-// [ ] 3. Tidy or split the cramped code as needed without changing behavior.
-// [ ] 4. Preserve base behavior:
+// [x] 3. Tidy or split the cramped code as needed without changing behavior.
+// [x] 4. Preserve base behavior:
 //        - A room is available when its capacity is at least `minimumCapacity` and none of its
 //          bookings overlaps the requested interval.
 //        - Intervals are half-open `[startAt, endAt)`: back-to-back bookings do not conflict.
@@ -16,7 +16,7 @@
 //        - `minimumCapacity` defaults to 0.
 //        - Throw RangeError for invalid request dates, `endAt` not after `startAt`, or an
 //          invalid `minimumCapacity`.
-// [ ] 5. Export the API expected by the tests: `findAvailableRooms`.
+// [x] 5. Export the API expected by the tests: `findAvailableRooms`.
 //
 // API contract:
 // - `findAvailableRooms({ rooms, bookings, startAt, endAt, minimumCapacity = 0 })` returns
@@ -108,5 +108,15 @@ function isBookingOverlapping({ booking, startAtMs, endAtMs }) {
 }
 
 function sortRoomsIdsAlphabeticallyAsc(list) {
-  return [...list].sort((a, b) => a - b);
+  return [...list].sort((idA, idB) => getRoomIdCharCodesSize(idA) - getRoomIdCharCodesSize(idB));
+}
+
+function getRoomIdCharCodesSize(id) {
+  let size = 0;
+
+  for (const char of id) {
+    size += char.charCodeAt();
+  }
+
+  return size;
 }
